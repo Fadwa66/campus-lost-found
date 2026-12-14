@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<h1><%= heading %></h1>
+
+<% if (error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form method="POST" action="<%= action %>">
+  <p>
+    <input type="text" name="title" placeholder="Title" value="<%= item.title || '' %>" required>
+  </p>
+  <p>
+    <textarea name="description" placeholder="Description" required><%= item.description || '' %></textarea>
+  </p>
+  <p>
+    <select name="type">
+      <option value="lost" <%= item.type !== 'found' ? 'selected' : '' %>>Lost</option>
+      <option value="found" <%= item.type === 'found' ? 'selected' : '' %>>Found</option>
+    </select>
+  </p>
+  <p>
+    <select name="categoryId">
+      <option value="">Choose a category</option>
+      <% categories.forEach((category) => { %>
+        <option value="<%= category.id %>" <%= String(item.categoryId) === String(category.id) ? 'selected' : '' %>><%= category.name %></option>
+      <% }) %>
+    </select>
+  </p>
+  <p>
+    <input type="text" name="location" placeholder="Location" value="<%= item.location || '' %>" required>
+  </p>
+  <p>
+    <input type="date" name="date" value="<%= item.date || '' %>">
+  </p>
+  <button type="submit">Save</button>
+</form>
+
+<%- include('../partials/footer') %>

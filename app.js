@@ -7,7 +7,9 @@ import rememberSearch from './middleware/rememberSearch.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { syncDatabase } from './models/index.js';
 import authRoutes from './routes/authRoutes.js';
-import tempRoutes from './routes/tempRoutes.js';
+import itemRoutes from './routes/itemRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
+import apiRoutes from './routes/apiRoutes.js';
 
 const app = express();
 
@@ -41,7 +43,9 @@ app.use('/admin', checkLogin, checkAdmin);
 
 // Routes
 app.use('/', authRoutes);
-app.use('/', tempRoutes); // TEMPORARY: delete when the real routes are added
+app.use('/', itemRoutes);
+app.use('/admin', adminRoutes);
+app.use('/api', apiRoutes);
 
 // 5) Error-handling middleware (always at the end)
 app.use(notFound);

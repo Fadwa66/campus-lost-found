@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Lost and Found</title>
+</head>
+<body>
+<nav>
+  <a href="/items">Items</a>
+  <% if (session.loggedin) { %>
+    | <a href="/items/new">Report an item</a>
+    <% if (session.role === 'admin') { %>
+      | <a href="/admin">Admin dashboard</a>
+    <% } %>
+    | Hello <%= session.username %>
+    <form method="POST" action="/logout" style="display: inline;">
+      <button type="submit">Logout</button>
+    </form>
+  <% } else { %>
+    | <a href="/login">Login</a> | <a href="/register">Register</a>
+  <% } %>
+</nav>
+<hr>

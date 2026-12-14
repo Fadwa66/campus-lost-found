@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+
+<% const notices = {
+  sent: 'Your claim was sent.',
+  duplicate: 'You already sent a claim for this item.',
+  own: 'You cannot claim your own report.',
+  closed: 'This item is already claimed.',
+  empty: 'Please write a message with your claim.'
+}; %>
+
+<h1><%= item.title %></h1>
+
+<% if (query.notice && notices[query.notice]) { %>
+  <p><strong><%= notices[query.notice] %></strong></p>
+<% } %>
+
+<p>Type: <%= item.type %></p>
+<p>Category: <%= category ? category.name : '-' %></p>
+<p>Location: <%= item.location %></p>
+<p>Date: <%= new Date(item.date).toISOString().slice(0, 10) %></p>
+<p>Status: <%= item.status %></p>
+<p>Reported by: <%= reporter ? reporter.name : '-' %></p>
+<p><%= item.description %></p>
+
+<% if (session.loggedin && session.userId === item.userId) { %>
+  <a href="/items/<%= item.id %>/edit">Edit</a>
+  <form method="POST" action="/items/<%= item.id %>/delete" style="display: inline;">
+    <button type="submit">Delete</button>
+  </form>
+<% } %>
+
+<% if (!session.loggedin) { %>
+  <p><a href="/login">Login</a> to send a claim for this item.</p>
+<% } else if (session.userId !== item.userId && item.status === 'open') { %>
+  <h3>This item is mine</h3>
+  <form method="POST" action="/items/<%= item.id %>/claim">
+    <textarea name="message" placeholder="Explain how you can prove that it is yours" required></textarea>
+    <br>
+    <button type="submit">Send claim</button>
+  </form>
+<% } %>
+
+<%- include('../partials/footer') %>

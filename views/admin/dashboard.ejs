@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<h1>Admin dashboard</h1>
+
+<p>Users: <%= totalUsers %> | Items: <%= totalItems %> | Claims: <%= claims.length %></p>
+
+<h2>Claims</h2>
+
+<% if (claims.length === 0) { %>
+  <p>No claims yet.</p>
+<% } else { %>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Item</th>
+      <th>Claimed by</th>
+      <th>Message</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    <% claims.forEach((claim) => { %>
+      <tr>
+        <td><a href="/items/<%= claim.itemId %>"><%= itemTitles[claim.itemId] %></a></td>
+        <td><%= userNames[claim.userId] %></td>
+        <td><%= claim.message %></td>
+        <td><%= claim.status %></td>
+        <td>
+          <% if (claim.status === 'pending') { %>
+            <form method="POST" action="/admin/claims/<%= claim.id %>/approve" style="display: inline;">
+              <button type="submit">Approve</button>
+            </form>
+            <form method="POST" action="/admin/claims/<%= claim.id %>/reject" style="display: inline;">
+              <button type="submit">Reject</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>node seed.js
+npm start
