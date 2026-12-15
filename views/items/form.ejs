@@ -1,39 +1,44 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header'); %>
 
-<h1><%= heading %></h1>
+<div class="card form-card">
+  <h1><%= heading %></h1>
 
-<% if (error) { %>
-  <p style="color: red;"><%= error %></p>
-<% } %>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
 
-<form method="POST" action="<%= action %>">
-  <p>
-    <input type="text" name="title" placeholder="Title" value="<%= item.title || '' %>" required>
-  </p>
-  <p>
-    <textarea name="description" placeholder="Description" required><%= item.description || '' %></textarea>
-  </p>
-  <p>
-    <select name="type">
+  <form method="POST" action="<%= action %>">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" placeholder="For example: Black iPhone 13" value="<%= item.title || '' %>" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Color, brand, marks, anything that helps" required><%= item.description || '' %></textarea>
+
+    <label for="type">Type</label>
+    <select id="type" name="type">
       <option value="lost" <%= item.type !== 'found' ? 'selected' : '' %>>Lost</option>
       <option value="found" <%= item.type === 'found' ? 'selected' : '' %>>Found</option>
     </select>
-  </p>
-  <p>
-    <select name="categoryId">
-      <option value="">Choose a category</option>
-      <% categories.forEach((category) => { %>
-        <option value="<%= category.id %>" <%= String(item.categoryId) === String(category.id) ? 'selected' : '' %>><%= category.name %></option>
-      <% }) %>
-    </select>
-  </p>
-  <p>
-    <input type="text" name="location" placeholder="Location" value="<%= item.location || '' %>" required>
-  </p>
-  <p>
-    <input type="date" name="date" value="<%= item.date || '' %>">
-  </p>
-  <button type="submit">Save</button>
-</form>
 
-<%- include('../partials/footer') %>
+    <label for="categoryId">Category</label>
+    <select id="categoryId" name="categoryId">
+      <option value="">Choose a category</option>
+      <% for (let i = 0; i < categories.length; i++) { %>
+        <option value="<%= categories[i].id %>" <%= String(item.categoryId) === String(categories[i].id) ? 'selected' : '' %>><%= categories[i].name %></option>
+      <% } %>
+    </select>
+
+    <label for="location">Location</label>
+    <input type="text" id="location" name="location" placeholder="Where was it lost or found?" value="<%= item.location || '' %>" required>
+
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" value="<%= item.date || '' %>">
+
+    <div class="actions">
+      <button type="submit">Save</button>
+      <a class="btn btn-light" href="/items">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer'); %>

@@ -1,42 +1,50 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header'); %>
 
 <h1>Admin dashboard</h1>
 
-<p>Users: <%= totalUsers %> | Items: <%= totalItems %> | Claims: <%= claims.length %></p>
+<div class="stats">
+  <div class="stat"><div class="number"><%= totalUsers %></div>Users</div>
+  <div class="stat"><div class="number"><%= totalItems %></div>Items</div>
+  <div class="stat"><div class="number"><%= claims.length %></div>Claims</div>
+</div>
 
 <h2>Claims</h2>
 
 <% if (claims.length === 0) { %>
-  <p>No claims yet.</p>
+  <div class="card"><p class="muted">No claims yet.</p></div>
 <% } else { %>
-  <table border="1" cellpadding="6">
-    <tr>
-      <th>Item</th>
-      <th>Claimed by</th>
-      <th>Message</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-    <% claims.forEach((claim) => { %>
+  <div class="card table-wrap">
+    <table>
       <tr>
-        <td><a href="/items/<%= claim.itemId %>"><%= itemTitles[claim.itemId] %></a></td>
-        <td><%= userNames[claim.userId] %></td>
-        <td><%= claim.message %></td>
-        <td><%= claim.status %></td>
-        <td>
-          <% if (claim.status === 'pending') { %>
-            <form method="POST" action="/admin/claims/<%= claim.id %>/approve" style="display: inline;">
-              <button type="submit">Approve</button>
-            </form>
-            <form method="POST" action="/admin/claims/<%= claim.id %>/reject" style="display: inline;">
-              <button type="submit">Reject</button>
-            </form>
-          <% } %>
-        </td>
+        <th>Item</th>
+        <th>Claimed by</th>
+        <th>Message</th>
+        <th>Status</th>
+        <th>Actions</th>
       </tr>
-    <% }) %>
-  </table>
+      <% for (let i = 0; i < claims.length; i++) { %>
+        <% const claim = claims[i]; %>
+        <tr>
+          <td><a href="/items/<%= claim.itemId %>"><%= itemTitles[claim.itemId] %></a></td>
+          <td><%= userNames[claim.userId] %></td>
+          <td><%= claim.message %></td>
+          <td><span class="badge badge-<%= claim.status %>"><%= claim.status %></span></td>
+          <td>
+            <% if (claim.status === 'pending') { %>
+              <form method="POST" action="/admin/claims/<%= claim.id %>/approve" class="inline">
+                <button type="submit" class="btn-small">Approve</button>
+              </form>
+              <form method="POST" action="/admin/claims/<%= claim.id %>/reject" class="inline">
+                <button type="submit" class="btn-small btn-danger">Reject</button>
+              </form>
+            <% } else { %>
+              <span class="muted">-</span>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </table>
+  </div>
 <% } %>
 
-<%- include('../partials/footer') %>node seed.js
-npm start
+<%- include('../partials/footer'); %>

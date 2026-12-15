@@ -1,56 +1,61 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header'); %>
 
 <h1>Lost and Found items</h1>
 
-<form method="GET" action="/items">
-  <input type="text" name="q" placeholder="Search" value="<%= query.q || '' %>">
-  <select name="type">
-    <option value="">All types</option>
-    <option value="lost" <%= query.type === 'lost' ? 'selected' : '' %>>Lost</option>
-    <option value="found" <%= query.type === 'found' ? 'selected' : '' %>>Found</option>
-  </select>
-  <select name="category">
-    <option value="">All categories</option>
-    <% categories.forEach((category) => { %>
-      <option value="<%= category.id %>" <%= String(category.id) === query.category ? 'selected' : '' %>><%= category.name %></option>
-    <% }) %>
-  </select>
-  <button type="submit">Search</button>
-</form>
-
-<% if (lastSearch) { %>
-  <p>
-    Your last search:
-    <a href="/items?q=<%= encodeURIComponent(lastSearch) %>"><%= lastSearch %></a>
-  </p>
-  <form method="POST" action="/clear-search">
-    <button type="submit">Clear last search</button>
+<div class="card">
+  <form method="GET" action="/items" class="filters">
+    <input type="text" name="q" placeholder="Search by title or description" value="<%= query.q || '' %>">
+    <select name="type">
+      <option value="">All types</option>
+      <option value="lost" <%= query.type === 'lost' ? 'selected' : '' %>>Lost</option>
+      <option value="found" <%= query.type === 'found' ? 'selected' : '' %>>Found</option>
+    </select>
+    <select name="category">
+      <option value="">All categories</option>
+      <% for (let i = 0; i < categories.length; i++) { %>
+        <option value="<%= categories[i].id %>" <%= String(categories[i].id) === query.category ? 'selected' : '' %>><%= categories[i].name %></option>
+      <% } %>
+    </select>
+    <button type="submit">Search</button>
   </form>
-<% } %>
+
+  <% if (lastSearch) { %>
+    <div class="last-search">
+      <span class="muted">Your last search:</span>
+      <a href="/items?q=<%= encodeURIComponent(lastSearch) %>"><%= lastSearch %></a>
+      <form method="POST" action="/clear-search">
+        <button type="submit" class="btn-light btn-small">Clear</button>
+      </form>
+    </div>
+  <% } %>
+</div>
 
 <% if (items.length === 0) { %>
-  <p>No items found.</p>
+  <div class="card"><p class="muted">No items found.</p></div>
 <% } else { %>
-  <table border="1" cellpadding="6">
-    <tr>
-      <th>Title</th>
-      <th>Type</th>
-      <th>Category</th>
-      <th>Location</th>
-      <th>Date</th>
-      <th>Status</th>
-    </tr>
-    <% items.forEach((item) => { %>
+  <p class="muted"><%= items.length %> item(s) found</p>
+  <div class="card table-wrap">
+    <table>
       <tr>
-        <td><a href="/items/<%= item.id %>"><%= item.title %></a></td>
-        <td><%= item.type %></td>
-        <td><%= categoryNames[item.categoryId] %></td>
-        <td><%= item.location %></td>
-        <td><%= new Date(item.date).toISOString().slice(0, 10) %></td>
-        <td><%= item.status %></td>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Location</th>
+        <th>Date</th>
+        <th>Status</th>
       </tr>
-    <% }) %>
-  </table>
+      <% for (let i = 0; i < items.length; i++) { %>
+        <tr>
+          <td><a href="/items/<%= items[i].id %>"><%= items[i].title %></a></td>
+          <td><span class="badge badge-<%= items[i].type %>"><%= items[i].type %></span></td>
+          <td><%= categoryNames[items[i].categoryId] %></td>
+          <td><%= items[i].location %></td>
+          <td><%= new Date(items[i].date).toISOString().slice(0, 10) %></td>
+          <td><span class="badge badge-<%= items[i].status %>"><%= items[i].status %></span></td>
+        </tr>
+      <% } %>
+    </table>
+  </div>
 <% } %>
 
-<%- include('../partials/footer') %>
+<%- include('../partials/footer'); %>

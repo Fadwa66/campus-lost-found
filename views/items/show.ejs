@@ -1,4 +1,4 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header'); %>
 
 <% const notices = {
   sent: 'Your claim was sent.',
@@ -8,36 +8,56 @@
   empty: 'Please write a message with your claim.'
 }; %>
 
-<h1><%= item.title %></h1>
+<div class="card">
+  <h1><%= item.title %></h1>
 
-<% if (query.notice && notices[query.notice]) { %>
-  <p><strong><%= notices[query.notice] %></strong></p>
-<% } %>
+  <% if (query.notice && notices[query.notice]) { %>
+    <div class="alert alert-info"><%= notices[query.notice] %></div>
+  <% } %>
 
-<p>Type: <%= item.type %></p>
-<p>Category: <%= category ? category.name : '-' %></p>
-<p>Location: <%= item.location %></p>
-<p>Date: <%= new Date(item.date).toISOString().slice(0, 10) %></p>
-<p>Status: <%= item.status %></p>
-<p>Reported by: <%= reporter ? reporter.name : '-' %></p>
-<p><%= item.description %></p>
+  <dl class="details">
+    <dt>Type</dt>
+    <dd><span class="badge badge-<%= item.type %>"><%= item.type %></span></dd>
+    <dt>Status</dt>
+    <dd><span class="badge badge-<%= item.status %>"><%= item.status %></span></dd>
+    <dt>Category</dt>
+    <dd><%= category ? category.name : '-' %></dd>
+    <dt>Location</dt>
+    <dd><%= item.location %></dd>
+    <dt>Date</dt>
+    <dd><%= new Date(item.date).toISOString().slice(0, 10) %></dd>
+    <dt>Reported by</dt>
+    <dd><%= reporter ? reporter.name : '-' %></dd>
+  </dl>
 
-<% if (session.loggedin && session.userId === item.userId) { %>
-  <a href="/items/<%= item.id %>/edit">Edit</a>
-  <form method="POST" action="/items/<%= item.id %>/delete" style="display: inline;">
-    <button type="submit">Delete</button>
-  </form>
-<% } %>
+  <p class="description"><%= item.description %></p>
+
+  <% if (session.loggedin && session.userId === item.userId) { %>
+    <div class="actions">
+      <a class="btn btn-light" href="/items/<%= item.id %>/edit">Edit</a>
+      <form method="POST" action="/items/<%= item.id %>/delete">
+        <button type="submit" class="btn-danger">Delete</button>
+      </form>
+    </div>
+  <% } %>
+</div>
 
 <% if (!session.loggedin) { %>
-  <p><a href="/login">Login</a> to send a claim for this item.</p>
+  <div class="card">
+    <p><a href="/login">Login</a> to send a claim for this item.</p>
+  </div>
 <% } else if (session.userId !== item.userId && item.status === 'open') { %>
-  <h3>This item is mine</h3>
-  <form method="POST" action="/items/<%= item.id %>/claim">
-    <textarea name="message" placeholder="Explain how you can prove that it is yours" required></textarea>
-    <br>
-    <button type="submit">Send claim</button>
-  </form>
+  <div class="card">
+    <h3>This item is mine</h3>
+    <form method="POST" action="/items/<%= item.id %>/claim">
+      <textarea name="message" placeholder="Explain how you can prove that it is yours" required></textarea>
+      <div class="actions">
+        <button type="submit">Send claim</button>
+      </div>
+    </form>
+  </div>
 <% } %>
 
-<%- include('../partials/footer') %>
+<p><a href="/items">&larr; Back to all items</a></p>
+
+<%- include('../partials/footer'); %>

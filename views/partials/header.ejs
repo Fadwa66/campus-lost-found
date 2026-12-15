@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Lost and Found</title>
+  <%- include('style'); %>
 </head>
 <body>
-<nav>
+<nav class="navbar">
+  <a class="brand" href="/items">Campus Lost &amp; Found</a>
   <a href="/items">Items</a>
   <% if (session.loggedin) { %>
-    | <a href="/items/new">Report an item</a>
+    <a href="/items/new">Report an item</a>
     <% if (session.role === 'admin') { %>
-      | <a href="/admin">Admin dashboard</a>
+      <a href="/admin">Admin dashboard</a>
     <% } %>
-    | Hello <%= session.username %>
-    <form method="POST" action="/logout" style="display: inline;">
+  <% } %>
+  <span class="spacer"></span>
+  <% if (session.loggedin) { %>
+    <span class="hello">Hello, <%= session.username %></span>
+    <form method="POST" action="/logout">
       <button type="submit">Logout</button>
     </form>
   <% } else { %>
-    | <a href="/login">Login</a> | <a href="/register">Register</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
   <% } %>
 </nav>
-<hr>
+<main class="container">

@@ -1,13 +1,16 @@
 import { User } from '../models/index.js';
+import Validator from '../utils/Validator.js';
 
 const showRegister = (req, res) => {
   res.render('auth/register', { error: null, data: {}, session: req.session });
 };
 
 const register = (req, res) => {
-  if (!req.body.name || !req.body.email || !req.body.password) {
+  const validator = new Validator(req.body);
+  validator.validateRegister();
+  if (!validator.isValid) {
     return res.render('auth/register', {
-      error: 'All fields are required',
+      error: validator.firstError,
       data: req.body,
       session: req.session
     });

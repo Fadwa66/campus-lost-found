@@ -1,17 +1,12 @@
 import { Item, Category, User, Claim } from '../models/index.js';
+import Validator from '../utils/Validator.js';
 
-// Checks the data of the item form. It returns an error message or null
+// Checks the data of the item form with the Validator class.
+// It returns an error message or null
 const checkData = (body) => {
-  if (!body.title || !body.description || !body.location) {
-    return 'Title, description and location are required';
-  }
-  if (body.type !== 'lost' && body.type !== 'found') {
-    return 'Type must be lost or found';
-  }
-  if (!body.categoryId) {
-    return 'Please choose a category';
-  }
-  return null;
+  const validator = new Validator(body);
+  validator.validateItem();
+  return validator.firstError;
 };
 
 // Takes only the fields the user is allowed to change
