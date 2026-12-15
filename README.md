@@ -9,10 +9,10 @@ Built with Node.js, Express (ES Modules), EJS, SQLite with Sequelize, express-se
 
 | Member | University ID | Part |
 |---|---|---|
-| [Name] | [ID] | Database: `config/`, `models/`, `seed.js` |
-| [Name] | [ID] | Routes and controllers: `routes/`, `controllers/` |
-| [Name] | [ID] | Authentication and middleware: `middleware/`, `authController.js`, `app.js` |
-| Nada (tu4553509@taibahu.edu.sa) | [ID] | Views, validation class and README: `views/`, `utils/`, `README.md` |
+| [فجر عماد الحازمي] | [4450537] | Database: `config/`, `models/`, `seed.js` |
+| [ميان رائد السراني] | [4453405] | Routes and controllers: `routes/`, `controllers/` |
+| [نوف احمد الذبياني] | [4257011] | Authentication and middleware: `middleware/`, `authController.js`, `app.js` |
+| نداء عمر الحاسري | [4553509ID] | Views, validation class and README: `views/`, `utils/`, `README.md` |
 
 ## How to run
 
@@ -30,6 +30,7 @@ Then open http://localhost:3000 (use `npm run dev` to run with nodemon).
 |---|---|---|
 | Admin | admin@campus.com | admin123 |
 | User | ahmad@campus.com | user123 |
+| User | sara@campus.com | user123 |
 
 ## Pages and routes
 
