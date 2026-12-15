@@ -61,13 +61,13 @@ Then open http://localhost:3000 (use `npm run dev` to run with nodemon).
 
 | Lecture | Requirement | File and line |
 |---|---|---|
-| 03-04 | Every file uses import / export | `app.js:1`, `utils/Validator.js:94` |
-| 03-04 | Class with constructor, getter and setter | `utils/Validator.js:4` (class), `:5` (constructor), `:11` (getter), `:16` (setter) |
+| 03-04 | Every file uses import / export | `app.js:1`, `utils/Validator.js:92` |
+| 03-04 | Class with constructor, getter and setter | `utils/Validator.js:2` (class), `:3` (constructor), `:9` (getter), `:14` (setter) |
 | 03-04 | Class is used to validate forms | `controllers/authController.js:9`, `controllers/itemController.js:7` |
 | 03-04 | Arrow functions | `controllers/itemController.js:57` |
 | 05 | "type": "module" and start / dev scripts | `package.json:13`, `:7`, `:8` |
 | 06 | 12+ routes with GET and POST (20 routes) | `routes/itemRoutes.js`, `routes/authRoutes.js`, `routes/adminRoutes.js`, `routes/apiRoutes.js` |
-| 06 | Routes with parameters (/items/:id) | `routes/itemRoutes.js:13` |
+| 06 | Routes with parameters (/items/:id) | `routes/itemRoutes.js:17` |
 | 06 | Routes split with express.Router() | `routes/itemRoutes.js:8` |
 | 07 | MVC folders; routes call controllers, controllers use models | `models/`, `views/`, `controllers/`, `routes/` |
 | 08 | req.params | `controllers/itemController.js:104` |
@@ -80,7 +80,7 @@ Then open http://localhost:3000 (use `npm run dev` to run with nodemon).
 | 08 | <%= %> for values, <% %> for loops and conditions | `views/items/index.ejs:15` (loop), `views/partials/header.ejs:13` (Logout only for logged-in users) |
 | 08 | Header and footer partials with include | `views/items/index.ejs:1`, `views/partials/header.ejs:7` |
 | 09 | Built-in: express.json() and express.urlencoded() | `app.js:19`, `:20` |
-| 09 | Application-level: custom logger | `middleware/logger.js:4`, `app.js:36` |
+| 09 | Application-level: custom logger | `middleware/logger.js:2`, `app.js:36` |
 | 09 | Router-level: checkLogin and checkAdmin | `middleware/auth.js:2`, `:11`, `app.js:42` |
 | 09 | Third-party: cookie-parser and express-session | `app.js:23`, `:24` |
 | 09 | Error-handling: (err, req, res, next) and 404 page | `middleware/errorHandler.js:2`, `:11` |
@@ -90,7 +90,7 @@ Then open http://localhost:3000 (use `npm run dev` to run with nodemon).
 | 10 | Errors handled with .catch | `controllers/itemController.js:97`, `seed.js:38` |
 | 10 | Seed data (21 records) | `seed.js` |
 | 11 | Register (User.create) | `controllers/authController.js:20` |
-| 11 | Login stores loggedin / username / role in req.session | `controllers/authController.js:42` |
+| 11 | Login stores loggedin / username / role in req.session | `controllers/authController.js:42-45` |
 | 11 | Logout with req.session.destroy() | `controllers/authController.js:57` |
 | 11 | Session settings: secret, resave, saveUninitialized, maxAge, httpOnly | `app.js:24` to `:31` |
 | 11 | Cookie with res.cookie and maxAge (visitor's last search) | `middleware/rememberSearch.js:4` |
