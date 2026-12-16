@@ -10,8 +10,8 @@ Built with Node.js, Express (ES Modules), EJS, SQLite with Sequelize, express-se
 | Member | University ID | Part |
 |---|---|---|
 | [فجر عماد الحازمي] | [4450537] | Database: `config/`, `models/`, `seed.js` |
-| [ميان رائد السراني] | [4453405] | Routes and controllers: `routes/`, `controllers/` |
-| [نوف احمد الذبياني] | [4257011] | Authentication and middleware: `middleware/`, `authController.js`, `app.js` |
+| [ميان رائد السراني] | [4453405 | Authentication and middleware: middleware/, authController.js, app.js |
+| [نوف احمد الذبياني ميان] | [4257011] | Routes and controllers: routes/, controllers/ |
 | نداء عمر الحاسري | [4553509ID] | Views, validation class and README: `views/`, `utils/`, `README.md` |
 
 ## How to run
